@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Trực Quan Kế Hoạch Cải Tiến</title>
+    <!-- Tải Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Thiết lập font Inter cho giao diện */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Xanh Navy tối làm nền */
+            transition: background-color 0.3s ease;
+        }
+        /* Hiệu ứng chuyển động mượt mà cho phần ẩn/hiện */
+        .content-transition {
+            transition: opacity 0.5s ease-in-out, max-height 0.7s ease-in-out;
+            overflow: hidden;
+            max-height: 2000px; /* Giá trị lớn để cho phép hiển thị */
+            opacity: 1;
+        }
+        .content-hidden {
+            max-height: 0;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div id="report-container" class="max-w-4xl mx-auto p-6 md:p-10 rounded-xl shadow-2xl bg-slate-800 border-t-8 border-red-600">
+        
+        <!-- Tiêu đề và nút Ẩn/Hiện -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b border-red-700 pb-4">
+            <h1 class="text-3xl font-bold text-red-500 mb-4 sm:mb-0">
+                Biểu Đồ Trọng Tâm Cải Tiến Khảo Thí
+            </h1>
+            
+            <button 
+                id="toggleButton" 
+                class="px-5 py-2 text-sm font-semibold text-white uppercase transition duration-300 transform bg-red-600 rounded-full hover:bg-red-700 hover:scale-105 shadow-lg shadow-red-800/50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-slate-800"
+            >
+                Ẩn/Hiện Chi Tiết Báo Cáo
+            </button>
+        </div>
+
+        <!-- Nội dung Chi tiết Báo cáo (Ẩn/Hiện) -->
+        <div id="reportContent" class="content-transition">
+            
+            <h2 class="text-xl font-semibold text-blue-300 mb-4">Các Trọng Tâm Chiến Lược và Triển Khai</h2>
+
+            <!-- Bảng Dữ liệu -->
+            <div class="overflow-x-auto rounded-lg shadow-xl mb-8 border border-blue-700">
+                <table class="min-w-full divide-y divide-blue-700">
+                    <!-- Header -->
+                    <thead class="bg-blue-900 text-gray-100">
+                        <tr>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider w-1/4">
+                                Trọng tâm Chiến lược (Mục tiêu)
+                            </th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider w-1/2">
+                                Công việc/Giải pháp chính
+                            </th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider w-1/4">
+                                Giai đoạn (Thời gian)
+                            </th>
+                        </tr>
+                    </thead>
+                    <!-- Body -->
+                    <tbody class="divide-y divide-blue-700">
+                        <!-- Dòng 1 -->
+                        <tr class="bg-slate-700 hover:bg-slate-600 transition duration-150 group">
+                            <td class="px-4 py-4 whitespace-normal text-sm font-medium text-red-400 group-hover:text-red-300">
+                                1. Đổi mới Hệ thống Khảo thí bằng CÔNG NGHỆ
+                            </td>
+                            <td class="px-4 py-4 whitespace-normal text-sm text-gray-200">
+                                - Chỉnh sửa, biên soạn, cải tiến Quy chế Khảo thí toàn trường.
+                            </td>
+                            <td class="px-4 py-4 whitespace-normal text-sm text-blue-300 font-semibold">
+                                Giai đoạn 1 (T10/2025 - T2/2026)
+                            </td>
+                        </tr>
+                        <!-- Dòng 2 -->
+                        <tr class="bg-slate-800 hover:bg-slate-700 transition duration-150 group">
+                            <td class="px-4 py-4 whitespace-normal text-sm font-medium text-red-400 group-hover:text-red-300">
+                                2. Xây dựng NỀN TẢNG NỘI DUNG SỐ
+                            </td>
+                            <td class="px-4 py-4 whitespace-normal text-sm text-gray-200">
+                                - Thử nghiệm xây dựng quy trình kiểm tra trực tuyến. - Số hóa nội dung thi, lưu trữ bài thi, chấm điểm online. - Đào tạo giảng viên tạo đề thi bằng công cụ **AI**.
+                            </td>
+                            <td class="px-4 py-4 whitespace-normal text-sm text-blue-300 font-semibold">
+                                Giai đoạn 1 (T10/2025 - T2/2026)
+                            </td>
+                        </tr>
+                        <!-- Dòng 3 -->
+                        <tr class="bg-slate-700 hover:bg-slate-600 transition duration-150 group">
+                            <td class="px-4 py-4 whitespace-normal text-sm font-medium text-red-400 group-hover:text-red-300">
+                                3. SỐ HÓA & LÀM NHANH Phương thức Chấm thi
+                            </td>
+                            <td class="px-4 py-4 whitespace-normal text-sm text-gray-200">
+                                - Rà soát/cập nhật quy trình, trách nhiệm các bộ phận. - Tham vấn xây dựng hệ thống **trộn đề thi tự động bằng AI**. - Chuyển đổi hình thức thi: **tiến tới 80%** sử dụng hệ thống thi tự động và chấm thi bán tự động (từ tự luận sang trắc nghiệm).
+                            </td>
+                            <td class="px-4 py-4 whitespace-normal text-sm text-blue-300 font-semibold">
+                                Giai đoạn 2 (T3/2026 - T7/2026)
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Nhận xét -->
+            <div class="p-5 rounded-lg border-l-4 border-red-500 bg-slate-700 shadow-md">
+                <h3 class="text-lg font-semibold text-red-400 mb-2">Nhận xét Chung:</h3>
+                <p class="text-gray-100 italic">
+                    Kế hoạch có định hướng **chuyển đổi số** rất rõ ràng, tập trung vào việc áp dụng **AI** và số hóa để giải quyết các vấn đề cốt lõi như tính **minh bạch**, **tự động hóa** (trộn đề), và **tốc độ** (chấm thi).
+                </p>
+            </div>
+
+        </div> <!-- /#reportContent -->
+
+    </div> <!-- /#report-container -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleButton = document.getElementById('toggleButton');
+            const reportContent = document.getElementById('reportContent');
+
+            toggleButton.addEventListener('click', () => {
+                const isHidden = reportContent.classList.contains('content-hidden');
+                
+                if (isHidden) {
+                    // Hiện nội dung
+                    reportContent.classList.remove('content-hidden');
+                    reportContent.classList.add('content-visible');
+                    // Không cần thay đổi text nút nếu đã làm mượt
+                } else {
+                    // Ẩn nội dung
+                    reportContent.classList.remove('content-visible');
+                    reportContent.classList.add('content-hidden');
+                    // Không cần thay đổi text nút nếu đã làm mượt
+                }
+            });
+            
+            // Khởi tạo trạng thái ban đầu: nội dung hiện
+            reportContent.classList.add('content-visible');
+        });
+    </script>
+</body>
+</html>
